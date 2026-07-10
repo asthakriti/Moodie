@@ -1,0 +1,120 @@
+/* src/app/mood/[moodId]/[subcategory]/places.module.css */
+
+.main {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 20px 64px;
+  min-height: 100vh;
+}
+
+.nav {
+  padding-top: 24px;
+}
+.back {
+  font-size: 14px;
+  color: var(--text2);
+  font-family: var(--font-body);
+  padding: 8px 0;
+  transition: color 0.15s;
+}
+.back:hover { color: var(--text); }
+
+/* ── Header ── */
+.header {
+  margin: 16px 0 24px;
+  padding: 24px;
+  background: var(--mood-bg);
+  border-radius: var(--radius-xl);
+  border: 1.5px solid color-mix(in srgb, var(--mood-color) 20%, transparent);
+  animation: fadeUp 0.35s ease both;
+}
+.moodChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--mood-color);
+  background: color-mix(in srgb, var(--mood-color) 12%, transparent);
+  padding: 4px 10px;
+  border-radius: 99px;
+  margin-bottom: 10px;
+}
+.title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--text);
+  line-height: 1.2;
+}
+.meta {
+  font-size: 13px;
+  color: var(--text2);
+  margin-top: 6px;
+}
+
+/* ── List ── */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ── Skeleton ── */
+.skeleton {
+  height: 136px;
+  background: linear-gradient(90deg, var(--surface) 25%, var(--border) 50%, var(--surface) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease infinite, fadeIn 0.3s ease both;
+  border-radius: var(--radius-lg);
+}
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Empty ── */
+.empty {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--text2);
+  animation: fadeIn 0.3s ease;
+}
+.emptyEmoji {
+  font-size: 40px;
+  display: block;
+  margin-bottom: 12px;
+}
+.backBtn {
+  margin-top: 16px;
+  padding: 12px 24px;
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  color: var(--text);
+  font-family: var(--font-body);
+  transition: background 0.15s;
+}
+.backBtn:hover { background: var(--border); }
+
+/* ── Load more ── */
+.loadMore {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+  padding: 16px;
+  border: 1.5px solid var(--mood-color);
+  border-radius: var(--radius-lg);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mood-color);
+  background: transparent;
+  transition: all 0.2s;
+  letter-spacing: 0.3px;
+}
+.loadMore:hover {
+  background: var(--mood-color);
+  color: #fff;
+}

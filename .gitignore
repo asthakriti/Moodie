@@ -1,0 +1,29 @@
+# ── Next.js build output ──────────────────────────────────────
+.next/
+out/
+
+# ── Node packages ─────────────────────────────────────────────
+node_modules/
+
+
+# ── Environment variables (API key yahan hai) ─────────────────
+.env
+.env.local
+.env*.local
+
+# ── Python cache ──────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+
+# ── OS files ──────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── Logs ──────────────────────────────────────────────────────
+*.log
+npm-debug.log*
+
+# ── Editor ────────────────────────────────────────────────────
+.idea/
+*.iml

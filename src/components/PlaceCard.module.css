@@ -1,0 +1,204 @@
+/* src/components/PlaceCard.module.css */
+
+.card {
+  background: var(--bg2);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: box-shadow 0.2s, border-color 0.2s, transform 0.2s;
+  animation: fadeUp 0.4s ease both;
+}
+.card:hover {
+  border-color: color-mix(in srgb, var(--mood-color) 40%, transparent);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+/* ── Main row ── */
+.main {
+  display: flex;
+  gap: 12px;
+  padding: 18px;
+  align-items: flex-start;
+}
+
+.info { flex: 1; min-width: 0; }
+
+.name {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+  margin-bottom: 7px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 5px;
+}
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+}
+.ratingCount {
+  font-size: 11px;
+  color: var(--text3);
+  font-weight: 400;
+}
+.price {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--calm);
+  background: #EDFAF4;
+  padding: 2px 7px;
+  border-radius: 99px;
+}
+.dist {
+  font-size: 12px;
+  color: var(--text3);
+}
+
+.area {
+  font-size: 12px;
+  color: var(--text3);
+  margin-bottom: 5px;
+}
+
+.summary {
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ── Action buttons ── */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.mapsBtn, .expandBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  font-family: var(--font-body);
+}
+
+.mapsBtn {
+  background: color-mix(in srgb, var(--mood-color) 12%, transparent);
+  color: var(--mood-color);
+  font-weight: 700;
+}
+.mapsBtn:hover {
+  background: var(--mood-color);
+  color: #fff;
+}
+
+.expandBtn {
+  background: var(--surface);
+  color: var(--text2);
+}
+.expandBtn:hover {
+  background: var(--border);
+  color: var(--text);
+}
+
+/* ── Expanded details ── */
+.details {
+  border-top: 1.5px solid var(--border);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: fadeIn 0.25s ease;
+}
+
+.detailRow {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.5;
+}
+.detailIcon { flex-shrink: 0; }
+.link {
+  color: var(--mood-color);
+  word-break: break-all;
+}
+.link:hover { text-decoration: underline; }
+
+/* ── Hours ── */
+.hours {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.hoursLabel {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 4px;
+}
+.hourRow {
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.6;
+}
+
+/* ── Reviews ── */
+.reviewSection {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.review {
+  font-size: 13px;
+  color: var(--text2);
+  font-style: italic;
+  line-height: 1.6;
+  padding: 8px 12px;
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  border-left: 3px solid color-mix(in srgb, var(--mood-color) 40%, transparent);
+}
+
+/* ── Full maps CTA ── */
+.fullMapsBtn {
+  display: block;
+  text-align: center;
+  padding: 11px;
+  border-radius: var(--radius-md);
+  background: var(--mood-color);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--font-display);
+  letter-spacing: 0.3px;
+  transition: opacity 0.15s;
+  margin-top: 4px;
+}
+.fullMapsBtn:hover { opacity: 0.88; }
