@@ -9,22 +9,19 @@ interface Props {
   place: PlaceWithDistance
   moodColor: string
   index: number
+  hideDistance?: boolean   // true when user is outside Lucknow
 }
 
-export default function PlaceCard({ place, moodColor, index }: Props) {
+export default function PlaceCard({ place, moodColor, index, hideDistance = false }: Props) {
   const [expanded, setExpanded] = useState(false)
 
-  const stars = place.rating ? '★'.repeat(Math.round(place.rating)) + '☆'.repeat(5 - Math.round(place.rating)) : null
   const price = priceLabel(place.price_level)
-  const distLabel = place.distance < 1
+
+  const distLabel = hideDistance
+    ? null
+    : place.distance < 1
     ? `${Math.round(place.distance * 1000)} m`
     : `${place.distance.toFixed(1)} km`
-
-  const isOpenNow = (() => {
-    if (!place.opening_hours?.length) return null
-    const day = new Date().toLocaleString('en-US', { weekday: 'long' })
-    return place.opening_hours.some((h) => h.startsWith(day))
-  })()
 
   return (
     <div
@@ -36,7 +33,6 @@ export default function PlaceCard({ place, moodColor, index }: Props) {
     >
       {/* Main row */}
       <div className={styles.main}>
-        {/* Left: info */}
         <div className={styles.info}>
           <h3 className={styles.name}>{place.name}</h3>
 
@@ -54,7 +50,7 @@ export default function PlaceCard({ place, moodColor, index }: Props) {
               </span>
             )}
             {price && <span className={styles.price}>{price}</span>}
-            <span className={styles.dist}>📍 {distLabel}</span>
+            {distLabel && <span className={styles.dist}>📍 {distLabel}</span>}
           </div>
 
           <div className={styles.area}>{place.area}</div>
@@ -64,7 +60,6 @@ export default function PlaceCard({ place, moodColor, index }: Props) {
           )}
         </div>
 
-        {/* Right: actions */}
         <div className={styles.actions}>
           <a
             href={place.maps_url}
@@ -119,11 +114,13 @@ export default function PlaceCard({ place, moodColor, index }: Props) {
           {place.reviews && place.reviews.length > 0 && (
             <div className={styles.reviewSection}>
               <div className={styles.hoursLabel}>What people say</div>
-              {place.reviews.slice(0, 2).map((r, i) => (
+              {place.reviews.slice(0, 2).map((r, i) =>
                 r.text ? (
-                  <p key={i} className={styles.review}>"{r.text.slice(0, 180)}{r.text.length > 180 ? '…' : ''}"</p>
+                  <p key={i} className={styles.review}>
+                    "{r.text.slice(0, 180)}{r.text.length > 180 ? '…' : ''}"
+                  </p>
                 ) : null
-              ))}
+              )}
             </div>
           )}
           <a
