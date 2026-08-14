@@ -56,7 +56,7 @@ npm install
 ```bash
 npm run dev
 ```
-Open http://localhost:3000
+
 
 ## App Flow
 
@@ -96,4 +96,5 @@ Or deploy to Vercel (free):
 ```bash
 npx vercel
 ```
+Open https://moodie-black.vercel.app/
 Upload `public/data/lucknow_ALL_MOODS.json` as part of your repo.
